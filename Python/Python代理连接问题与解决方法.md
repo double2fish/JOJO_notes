@@ -20,16 +20,23 @@ SSLError: TLS/SSL connection has been closed (EOF)
 
 ## 2. 怎么解决？
 
-以下操作以 **Windows CMD / Anaconda Prompt** 为例。
+以下操作以 **Windows CMD / Powershell** 为例。
 
 ### 第一步：查看是否配置了代理
-
+CMD
 ```bat
 echo %HTTP_PROXY%
 echo %HTTPS_PROXY%
 ```
 
+Powershll
+```bat
+$env:HTTP_PROXY="http://127.0.0.1:7890"
+$env:HTTPS_PROXY="http://127.0.0.1:7890"
+```
 如果输出类似 `http://127.0.0.1:7890`，表示当前终端配置了代理。`7890` 只是示例端口。
+
+
 
 ### 第二步：根据网络情况处理代理
 
