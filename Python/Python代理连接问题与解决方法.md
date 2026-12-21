@@ -44,6 +44,7 @@ echo $env:HTTPS_PROXY
 **情况 A：当前网络可以不通过代理访问 Hugging Face**
 
 清除当前终端的代理环境变量：
+
 CMD
 ```bat
 set HTTP_PROXY=
@@ -65,6 +66,7 @@ Remove-Item Env:ALL_PROXY -ErrorAction SilentlyContinue
 **情况 B：必须通过代理才能访问 Hugging Face**
 
 先确认代理软件正在运行，并找到它实际使用的 **HTTP 代理端口**。例如端口是 `7890`：
+
 CMD
 ```bat
 set HTTP_PROXY=http://127.0.0.1:7890
@@ -82,6 +84,7 @@ $env:HTTPS_PROXY="http://127.0.0.1:7890"
 ### 第三步：验证是否恢复连接
 
 在同一终端执行：
+
 CMD
 ```bat
 python -c "import requests; r = requests.get('https://huggingface.co', timeout=15); print(r.status_code)"
