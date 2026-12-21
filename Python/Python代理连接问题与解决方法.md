@@ -29,11 +29,12 @@ echo %HTTP_PROXY%
 echo %HTTPS_PROXY%
 ```
 
-Powershll
+Powershell
 ```bat
-$env:HTTP_PROXY="http://127.0.0.1:7890"
-$env:HTTPS_PROXY="http://127.0.0.1:7890"
+echo $env:HTTP_PROXY
+echo $env:HTTPS_PROXY
 ```
+
 如果输出类似 `http://127.0.0.1:7890`，表示当前终端配置了代理。`7890` 只是示例端口。
 
 
@@ -43,7 +44,7 @@ $env:HTTPS_PROXY="http://127.0.0.1:7890"
 **情况 A：当前网络可以不通过代理访问 Hugging Face**
 
 清除当前终端的代理环境变量：
-
+CMD
 ```bat
 set HTTP_PROXY=
 set HTTPS_PROXY=
@@ -53,15 +54,27 @@ set https_proxy=
 set all_proxy=
 ```
 
+Poweshell
+```bat
+Remove-Item Env:HTTP_PROXY -ErrorAction SilentlyContinue
+Remove-Item Env:HTTPS_PROXY -ErrorAction SilentlyContinue
+Remove-Item Env:ALL_PROXY -ErrorAction SilentlyContinue
+```
 这些命令只对**当前 CMD / Anaconda Prompt 窗口**生效，不会永久更改系统配置。
 
 **情况 B：必须通过代理才能访问 Hugging Face**
 
 先确认代理软件正在运行，并找到它实际使用的 **HTTP 代理端口**。例如端口是 `7890`：
-
+CMD
 ```bat
 set HTTP_PROXY=http://127.0.0.1:7890
 set HTTPS_PROXY=http://127.0.0.1:7890
+```
+
+Powershll
+```bat
+$env:HTTP_PROXY="http://127.0.0.1:7890"
+$env:HTTPS_PROXY="http://127.0.0.1:7890"
 ```
 
 注意：将 `7890` 替换为真实端口；`HTTPS_PROXY` 的值使用 `http://` 是常见的 HTTP 代理配置方式，不代表目标网站不是 HTTPS。
@@ -69,7 +82,12 @@ set HTTPS_PROXY=http://127.0.0.1:7890
 ### 第三步：验证是否恢复连接
 
 在同一终端执行：
+CMD
+```bat
+python -c "import requests; r = requests.get('https://huggingface.co', timeout=15); print(r.status_code)"
+```
 
+Powershell
 ```bat
 python -c "import requests; r = requests.get('https://huggingface.co', timeout=15); print(r.status_code)"
 ```
